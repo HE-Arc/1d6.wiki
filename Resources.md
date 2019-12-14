@@ -226,6 +226,7 @@ If id is specified, gives the relevant information about the poll. Can only be u
 ```
 id : number
 name : string
+is_admin : boolean
 total_user_count : number 
 user_count : number
 chosen_item_id : number
