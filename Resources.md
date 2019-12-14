@@ -163,7 +163,7 @@ Create a poll
 **Parameters**
 ```
 name : string
-users : [{id : number}]
+users : [{id : number, admin : boolean}]
 items : [{id : number}]
 ```
 
