@@ -110,3 +110,26 @@ Delete a group. Can only be used by group admins.
 [errors]: array
 ```
 
+
+## Items
+*`Authenticated endpoint`*
+
+Note: items *cannot* be deleted or edited as it would affect previous polls.
+
+### `/api/items` - **POST**
+Create a *standalone* item that will be used only once in a poll. See `/api/groups` to create an item that belongs to a group.
+
+**Parameters**
+```
+name : string
+description : unused
+url : unused
+image_url : unused
+```
+**Answer**
+```
+id : number
+[errors]: array
+```
+## Polls
+## Users
