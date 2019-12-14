@@ -14,6 +14,7 @@ password : string
 ```
 **Answer**
 ```
+id : number
 name : name
 api_token : string
 [errors]: array
@@ -31,13 +32,14 @@ password_confirmation : string
 ```
 **Answer**
 ```
+id : number
 name : string
 api_token : string
 [errors]: array
 ```
 
 
-## Groups
+## Group
 *`Authenticated endpoint`*
 ### `/api/groups/[id]` - **GET**
 
@@ -51,7 +53,8 @@ Returns all groups of the user, or detailed information about given group.
 [{
     id : number
     name : string
-    userCount : number
+    user_count : number
+    is_admin : boolean
 }]
 ```
 
@@ -59,9 +62,10 @@ Returns all groups of the user, or detailed information about given group.
 ```
 id : number
 name : string
-userCount : number
+user_count : number
+is_admin : boolean
 users : [{id : number, name : string, admin : boolean}]
-items : [{id : number, name : string, description : unused, url : unused, image_url : unused}]
+items : [{id : number, name : string, default_rating : number, description : unused, url : unused, image_url : unused}]
 ```
 
 ### `/api/groups` - **POST**
@@ -71,26 +75,27 @@ Create a group. User ids can be query using the `/api/user` endpoint
 **Parameters**
 ```
 name : string
-users : [{id : number}]
+users : [{id : number, admin : boolean}]
 items : [{name : string, description : unused, url : unused, image_url : unused}]
 ```
 
 **Answer**
 ```
+id : number
 [errors]: array
 ```
 
 ### `/api/groups/<id>` - **PATCH**
 
-Edit a group
+Edit a group, must be a group admin.
 
 **Parameters**
 ```
 name : string
-usersToAdd : [{id : number}]
-usersToRemove : [{id : number}]
-itemsToAdd : [{name : string, description : unused, url : unused, image_url : unused}]
-itemsToRemove : [{id : number}]
+users_to_add : [{id : number}]
+users_to_remove : [{id : number}]
+items_to_add : [{name : string, description : unused, url : unused, image_url : unused}]
+items_to_remove : [{id : number}]
 ```
 
 **Answer**
@@ -100,7 +105,7 @@ itemsToRemove : [{id : number}]
 
 ### `/api/groups/<id>` - **DELETE**
 
-Delete a group. Can only be used by group admins.
+Delete a group, must be a group admin.
 
 **Parameters**
 - None
@@ -117,7 +122,7 @@ Delete a group. Can only be used by group admins.
 Note: items *cannot* be deleted or edited as it would affect previous polls.
 
 ### `/api/items` - **POST**
-Create a *standalone* item that will be used only once in a poll. See `/api/groups` to create an item that belongs to a group.
+Create an item.
 
 **Parameters**
 ```
@@ -129,7 +134,142 @@ image_url : unused
 **Answer**
 ```
 id : number
+[errors] : array
+```
+
+### `/api/items/ratings` - **PATCH**
+
+Update default rating for the specified items.
+
+**Parameters**
+```
+[{
+    id : number
+    rating : number
+}]
+```
+**Answer**
+```
+[errors] : array
+```
+
+## Polls
+*`Authenticated endpoint`*
+
+### `/api/polls` - **POST**
+
+Create a poll
+
+**Parameters**
+```
+name : string
+users : [{id : number}]
+items : [{id : number}]
+```
+
+**Answer**
+```
 [errors]: array
 ```
-## Polls
+
+### `/api/polls/<id>/ratings` - **POST**
+
+Sets the user's rating for the items of the poll. Can only be used by members of the poll.
+
+**Parameters**
+```
+[{
+    id : number
+    rating : number
+}]
+```
+
+**Answer**
+```
+[errors]: array
+```
+
+### `/api/polls/<id>` - **PATCH**
+
+Closes the vote, and determines the chosen item according to the weights. (set `chosen_item_id`). Can only be used if `Vote Ratings` for this poll is not empty. Can only be used by the owner of the poll.
+
+**Parameters**
+- None
+
+**Answer**
+```
+[errors]: array
+```
+
+### `/api/polls/[id]` - **GET**
+
+Retrieves all polls the user is a part of.
+
+If id is specified, gives the relevant information about the poll. Can only be used by members of the poll.
+
+**Parameters**
+- None
+
+**Answer**
+```
+[{
+    id : number
+    name : string
+    total_user_count : number 
+    user_count : number
+    chosen_item_id : number
+    [errors]: array
+}]
+```
+
+**Answer (when id specified)**
+```
+id : number
+name : string
+total_user_count : number 
+user_count : number
+chosen_item_id : number
+has_voted : boolean
+items : [{
+    id : number
+    default_ratings : number
+    name : string
+    weight : number
+}]
+[errors]: array
+```
+
+### `/api/polls/<id>/lite` - **GET**
+
+Same as the endpoint above, but only the varying information since this will be polled once per second per user. (Until we implement websockets)
+
+**Parameters**
+- None
+
+**Answer**
+```
+[{
+    user_count : number
+    chosen_item_id : number
+    items : [{
+        id : number
+        weight : number
+    }]
+    [errors]: array
+}]
+```
+
 ## Users
+### `/api/users/by-mail/<email>` - **GET**
+
+Get information about a user (if it exists)
+
+**Parameters**
+- None
+
+**Answer**
+```
+id : number
+name : string
+[errors]: array
+```
