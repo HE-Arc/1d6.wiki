@@ -37,3 +37,76 @@ api_token : string
 ```
 
 
+## Groups
+*`Authenticated endpoint`*
+### `/api/groups/[id]` - **GET**
+
+Returns all groups of the user, or detailed information about given group.
+
+**Parameters**
+- None
+
+**Answer**
+```
+[{
+    id : number
+    name : string
+    userCount : number
+}]
+```
+
+**Answer (when id is specified)**
+```
+id : number
+name : string
+userCount : number
+users : [{id : number, name : string, admin : boolean}]
+items : [{id : number, name : string, description : unused, url : unused, image_url : unused}]
+```
+
+### `/api/groups` - **POST**
+
+Create a group. User ids can be query using the `/api/user` endpoint
+
+**Parameters**
+```
+name : string
+users : [{id : number}]
+items : [{name : string, description : unused, url : unused, image_url : unused}]
+```
+
+**Answer**
+```
+[errors]: array
+```
+
+### `/api/groups/<id>` - **PATCH**
+
+Edit a group
+
+**Parameters**
+```
+name : string
+usersToAdd : [{id : number}]
+usersToRemove : [{id : number}]
+itemsToAdd : [{name : string, description : unused, url : unused, image_url : unused}]
+itemsToRemove : [{id : number}]
+```
+
+**Answer**
+```
+[errors]: array
+```
+
+### `/api/groups/<id>` - **DELETE**
+
+Delete a group. Can only be used by group admins.
+
+**Parameters**
+- None
+
+**Answer**
+```
+[errors]: array
+```
+
