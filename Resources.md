@@ -179,7 +179,7 @@ Sets the user's rating for the items of the poll. Can only be used by members of
 
 **Parameters**
 ```
-[{
+ratings : [{
     id : number
     rating : number
 }]
