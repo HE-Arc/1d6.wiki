@@ -143,7 +143,7 @@ Update default rating for the specified items.
 
 **Parameters**
 ```
-[{
+ratings: [{
     id : number
     rating : number
 }]
