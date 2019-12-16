@@ -92,7 +92,7 @@ Edit a group, must be a group admin.
 **Parameters**
 ```
 name : string
-users : [{id : number, admin : boolean}]
+users_to_add : [{id : number, admin : boolean}]
 users_to_remove : [{id : number}]
 items_to_add : [{name : string, description : unused, url : unused, image_url : unused}]
 items_to_remove : [{id : number}]
