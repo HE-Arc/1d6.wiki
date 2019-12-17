@@ -1,3 +1,8 @@
+# Database seeding
+Some database fields can be seeded with random values using: `php artisan db:seed`
+
+This creates a user with email `1d6@1d6.com` and password `1d6`
+
 # Database model
 ## Physical
 ![Physical](images/database/physical-model.png)
