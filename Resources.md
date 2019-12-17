@@ -6,6 +6,7 @@ This creates a user with email `1d6@1d6.com` and password `1d6`
 # Database model
 ## Physical
 ![Physical](images/database/physical-model.png)
+This model is missing a relationship table between group and items and may not be 100% accurate.
 
 # List of available resources
 ## Authentication
